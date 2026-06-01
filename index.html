@@ -1,0 +1,904 @@
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;900&amp;family=Geist:wght@400;500&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-highest": "#343439",
+              "on-primary": "#00363a",
+              "surface-variant": "#343439",
+              "inverse-surface": "#e3e2e8",
+              "on-background": "#e3e2e8",
+              primary: "#dbfcff",
+              "error-container": "#93000a",
+              "on-secondary-container": "#3d6200",
+              "outline-variant": "#3b494b",
+              "primary-fixed-dim": "#00dbe9",
+              "primary-fixed": "#7df4ff",
+              "secondary-container": "#95e400",
+              "on-primary-fixed-variant": "#004f54",
+              "surface-dim": "#121317",
+              "tertiary-fixed": "#e9ddff",
+              "inverse-on-surface": "#2f3035",
+              "on-secondary-fixed": "#112000",
+              outline: "#849495",
+              "on-tertiary": "#3c0090",
+              "on-error": "#690005",
+              "on-secondary": "#203600",
+              "on-primary-fixed": "#002022",
+              "inverse-primary": "#006970",
+              "tertiary-container": "#e1d2ff",
+              "primary-container": "#00f0ff",
+              "surface-tint": "#00dbe9",
+              "on-error-container": "#ffdad6",
+              "surface-container-low": "#1a1b20",
+              error: "#ffb4ab",
+              "surface-container-high": "#292a2e",
+              "surface-bright": "#38393e",
+              "on-tertiary-fixed": "#23005b",
+              "on-tertiary-fixed-variant": "#5700c9",
+              "surface-container-lowest": "#0d0e12",
+              "on-surface": "#e3e2e8",
+              background: "#121317",
+              "secondary-fixed-dim": "#8fdb00",
+              tertiary: "#faf3ff",
+              secondary: "#bcff5f",
+              "on-primary-container": "#006970",
+              "secondary-fixed": "#a8f928",
+              "on-surface-variant": "#b9cacb",
+              "tertiary-fixed-dim": "#d1bcff",
+              "on-secondary-fixed-variant": "#314f00",
+              "surface-container": "#1f1f24",
+              surface: "#121317",
+              "on-tertiary-container": "#7213ff",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              "margin-mobile": "24px",
+              unit: "8px",
+              "container-max": "1280px",
+              "margin-desktop": "64px",
+              gutter: "24px",
+              "section-gap": "128px",
+            },
+            fontFamily: {
+              "code-sm": ["JetBrains Mono"],
+              "label-caps": ["JetBrains Mono"],
+              "body-md": ["Geist"],
+              "headline-xl": ["Chivo"],
+              "headline-md": ["Chivo"],
+              "headline-xl-mobile": ["Chivo"],
+              "headline-lg": ["Chivo"],
+              "body-lg": ["Geist"],
+            },
+            fontSize: {
+              "code-sm": ["14px", { lineHeight: "1.5", fontWeight: "500" }],
+              "label-caps": [
+                "12px",
+                { lineHeight: "1", letterSpacing: "0.1em", fontWeight: "700" },
+              ],
+              "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+              "headline-xl": [
+                "80px",
+                {
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.04em",
+                  fontWeight: "900",
+                },
+              ],
+              "headline-md": ["32px", { lineHeight: "1.3", fontWeight: "700" }],
+              "headline-xl-mobile": [
+                "48px",
+                {
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "900",
+                },
+              ],
+              "headline-lg": [
+                "48px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body
+    class="font-body-md text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed"
+  >
+    <div id="preloader" class="preloader" aria-hidden="false">
+      <div class="loader">
+        <div data-glitch="Loading..." class="glitch">Loading...</div>
+      </div>
+    </div>
+    <div class="mesh-gradient" style="left: 6.57812px; top: 0.430136px"></div>
+    <div class="scanline-overlay"></div>
+    <!-- TopNavBar -->
+    <header
+      class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-[24px] border-b border-on-surface/10"
+    >
+      <div
+        class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto"
+      >
+        <a
+          class="font-headline-md text-headline-md font-black text-primary tracking-tighter hover:opacity-80 transition-opacity"
+          href="#"
+          >AHMED_DEV</a
+        >
+        <nav class="hidden md:flex items-center gap-8">
+          <a
+            class="text-primary border-b-2 border-primary pb-1 font-label-caps text-label-caps transition-all"
+            href="#projects"
+            >Projects</a
+          >
+          <a
+            class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors hover:translate-y-[-1px]"
+            href="#experience"
+            >Experience</a
+          >
+          <a
+            class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors hover:translate-y-[-1px]"
+            href="#about"
+            >About</a
+          >
+          <a
+            class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors hover:translate-y-[-1px]"
+            href="#contact"
+            >Contact</a
+          >
+        </nav>
+        <button
+          id="mobile-menu-open"
+          class="md:hidden flex items-center justify-center p-2 text-on-surface hover:text-primary transition-colors"
+        >
+          <span class="material-symbols-outlined text-3xl">menu</span>
+        </button>
+        <button
+          onclick="downloadResume()"
+          class="hidden md:flex shimmer-btn text-on-primary px-6 py-2 rounded-full font-label-caps text-label-caps hover:drop-shadow-[0_0_15px_rgba(219,252,255,0.4)] active:scale-95 transition-all duration-200"
+        >
+          Resume
+        </button>
+      </div>
+    </header>
+    <main>
+      <!-- Hero Section -->
+      <section
+        id="about"
+        class="min-h-screen flex items-center pt-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto"
+      >
+        <div
+          class="w-full grid grid-cols-1 md:grid-cols-12 gap-gutter items-center"
+        >
+          <div class="md:col-span-8 space-y-8">
+            <div
+              class="inline-block bg-surface-container-low px-4 py-2 border-l-2 border-primary animate-hero delay-1"
+            >
+              <p
+                class="font-code-sm text-code-sm text-primary flex items-center gap-2"
+              >
+                <span class="material-symbols-outlined text-[14px]"
+                  >terminal</span
+                >
+                system_status: online
+              </p>
+            </div>
+            <h1
+              class="font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl text-on-surface animate-hero delay-2"
+            >
+              <span class="block">Hello World,</span>
+              <span class="block text-primary">I am AHMED_DEV.</span>
+              <span class="block">I build digital experiences.</span>
+            </h1>
+            <p
+              class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl animate-hero delay-3"
+            >
+              Result-driven Angular Developer (2+ years) specialized in
+              high-performance enterprise apps using NgRx, SEO, and SSR. ITI
+              Alumnus proficient in React.
+            </p>
+            <div class="flex flex-wrap gap-4 pt-4 animate-hero delay-3">
+              <button
+                class="bg-primary text-on-primary px-8 py-4 rounded-lg font-label-caps text-label-caps hover:drop-shadow-[0_0_20px_rgba(219,252,255,0.5)] transition-all active:scale-95"
+                onclick="startProject()"
+              >
+                Start a Project
+              </button>
+              <button
+                class="border border-primary text-primary px-8 py-4 rounded-lg font-label-caps text-label-caps hover:bg-primary/5 transition-all active:scale-95"
+                onclick="viewGithub()"
+              >
+                View Github
+              </button>
+            </div>
+          </div>
+          <div class="hidden md:block md:col-span-4 animate-hero delay-3">
+            <div
+              class="glass-card p-6 rounded-xl border-primary/20 relative overflow-hidden group"
+            >
+              <div
+                class="absolute inset-0 bg-primary/5 group-hover:bg-primary/10 transition-colors"
+              ></div>
+              <div
+                class="relative z-10 font-code-sm text-code-sm space-y-2 text-on-surface-variant"
+              >
+                <p class="text-secondary">class Developer {</p>
+                <p class="pl-4">constructor() {</p>
+                <p class="pl-8">
+                  this.name = <span class="text-primary">'Ahmed'</span>;
+                </p>
+                <p class="pl-8">
+                  this.role = [<span class="text-primary"
+                    >'Angular Developer'</span
+                  >, <span class="text-primary">'SEO Specialist'</span>];
+                </p>
+                <p class="pl-4">}</p>
+                <p class="pl-4">async createExperience() {</p>
+                <p class="pl-8 text-secondary">return await code.build();</p>
+                <p class="pl-4">}</p>
+                <p class="text-secondary">}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Projects Section -->
+      <section
+        id="projects"
+        class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto reveal-on-scroll active"
+      >
+        <div
+          class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6"
+        >
+          <div class="space-y-4">
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">
+              Latest Projects
+            </h2>
+            <div class="h-1 w-24 bg-primary"></div>
+          </div>
+          <button
+            id="projects-toggle"
+            aria-expanded="false"
+            class="group flex items-center gap-2 font-label-caps text-label-caps text-primary hover:text-secondary transition-colors"
+          >
+            View All Projects
+            <span
+              class="material-symbols-outlined transition-transform group-hover:translate-x-1"
+              >arrow_forward</span
+            >
+          </button>
+        </div>
+        <div
+          id="projects-grid"
+          class="grid grid-cols-1 md:grid-cols-3 gap-gutter"
+        >
+          <!-- Project Card 1 -->
+          <div
+            class="glass-card project-card group rounded-xl overflow-hidden glow-hover transition-opacity transition-transform duration-500 ease-out"
+          >
+            <div class="h-64 overflow-hidden relative">
+              <img
+                class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110 p-4"
+                data-alt="A futuristic dashboard interface with complex data visualizations and neon blue glowing charts against a dark obsidian background."
+                src="images/en logo white .png"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-60"
+              ></div>
+            </div>
+            <div class="p-8 space-y-4">
+              <div class="flex gap-2">
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >Angular18</span
+                >
+
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >Seatsio</span
+                >
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >@ngx-translate/core</span
+                >
+              </div>
+              <h3
+                class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors"
+              >
+                Evento
+              </h3>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                Scalable event management platform built with Angular 18, NgRx,
+                and SSR for peak performance and SEO.
+              </p>
+              <a
+                class="inline-flex items-center gap-2 text-primary font-label-caps text-label-caps mt-4 hover:translate-x-1 transition-transform"
+                href="https://evento.sa/home"
+                target="_blank"
+              >
+                Details
+                <span class="material-symbols-outlined text-[18px]"
+                  >open_in_new</span
+                >
+              </a>
+            </div>
+          </div>
+          <!-- Project Card 2 -->
+          <div
+            class="glass-card project-card group rounded-xl overflow-hidden glow-hover transition-opacity transition-transform duration-500 ease-out"
+          >
+            <div class="h-64 overflow-hidden relative">
+              <img
+                class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110 p-4"
+                data-alt="A macro shot of a complex neural network visualization with glowing fiber optic lines connecting nodes."
+                src="images/evento-logo-en.svg"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-60"
+              ></div>
+            </div>
+            <div class="p-8 space-y-4">
+              <div class="flex gap-2">
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >Reports</span
+                >
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >Charts</span
+                >
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >fullcalendar</span
+                >
+              </div>
+              <h3
+                class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors"
+              >
+                Evento Business Dashboard
+              </h3>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                Advanced business dashboard with real-time data visualization,
+                interactive scheduling, and automated reporting tools.
+              </p>
+              <a
+                class="inline-flex items-center gap-2 text-primary font-label-caps text-label-caps mt-4 hover:translate-x-1 transition-transform"
+                href="https://web-dev.evento.sa/business/auth/login"
+                target="_blank"
+              >
+                Details
+                <span class="material-symbols-outlined text-[18px]"
+                  >open_in_new</span
+                >
+              </a>
+            </div>
+          </div>
+          <!-- Project Card 3 -->
+          <div
+            class="glass-card project-card group rounded-xl overflow-hidden glow-hover transition-opacity transition-transform duration-500 ease-out"
+          >
+            <div class="h-64 overflow-hidden relative">
+              <img
+                class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110 p-4"
+                data-alt="A top-down view of a high-end gaming setup featuring a custom mechanical keyboard and minimalist hardware."
+                src="images/culturehousessa_logo 1@2x.png"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-60"
+              ></div>
+            </div>
+            <div class="p-8 space-y-4">
+              <div class="flex gap-2">
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >ssr</span
+                >
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >sentry:sourcemaps</span
+                >
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >html2pdf.js</span
+                >
+              </div>
+              <h3
+                class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors"
+              >
+                JEEM
+              </h3>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                High-performance web platform utilizing Angular SSR for SEO
+                optimization, modular library architecture, and integrated
+                document processing tools.
+              </p>
+              <a
+                class="inline-flex items-center gap-2 text-primary font-label-caps text-label-caps mt-4 hover:translate-x-1 transition-transform"
+                href="https://jeem-dev.evento.sa/"
+                target="_blank"
+              >
+                Details
+                <span class="material-symbols-outlined text-[18px]"
+                  >open_in_new</span
+                >
+              </a>
+            </div>
+          </div>
+          <!-- Project Card 4 -->
+          <div
+            class="glass-card project-card group rounded-xl overflow-hidden glow-hover transition-opacity transition-transform duration-500 ease-out"
+          >
+            <div class="h-64 overflow-hidden relative">
+              <img
+                class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110 p-4"
+                data-alt="A futuristic dashboard interface with complex data visualizations and neon blue glowing charts against a dark obsidian background."
+                src="images/stage.svg"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-60"
+              ></div>
+            </div>
+            <div class="p-8 space-y-4">
+              <div class="flex gap-2">
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >Angular18</span
+                >
+
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >ng-recaptcha</span
+                >
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >jwt-decode</span
+                >
+              </div>
+              <h3
+                class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors"
+              >
+                The Stage
+              </h3>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                Enterprise-grade web application featuring Angular SSR, advanced
+                identity security, and automated document generation with
+                real-time error monitoring.
+              </p>
+              <a
+                class="inline-flex items-center gap-2 text-primary font-label-caps text-label-caps mt-4 hover:translate-x-1 transition-transform"
+                href="https://thestage.evento.sa/home"
+                target="_blank"
+              >
+                Details
+                <span class="material-symbols-outlined text-[18px]"
+                  >open_in_new</span
+                >
+              </a>
+            </div>
+          </div>
+          <!-- Project Card 5 -->
+          <div
+            class="glass-card project-card group rounded-xl overflow-hidden glow-hover transition-opacity transition-transform duration-500 ease-out"
+          >
+            <div class="h-64 overflow-hidden relative">
+              <img
+                class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110 p-4"
+                data-alt="A macro shot of a complex neural network visualization with glowing fiber optic lines connecting nodes."
+                src="images/Untitled-20 1.webp"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-60"
+              ></div>
+            </div>
+            <div class="p-8 space-y-4">
+              <div class="flex gap-2">
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >Angular18/SSR</span
+                >
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >purgecss</span
+                >
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >swiper</span
+                >
+              </div>
+              <h3
+                class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors"
+              >
+                Call to Action
+              </h3>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                High-performance landing platform built with Angular SSR and
+                Express, featuring optimized asset delivery via PurgeCSS and
+                seamless interactive UI components.
+              </p>
+              <a
+                class="inline-flex items-center gap-2 text-primary font-label-caps text-label-caps mt-4 hover:translate-x-1 transition-transform"
+                href="https://services.evento.sa/home"
+                target="_blank"
+              >
+                Details
+                <span class="material-symbols-outlined text-[18px]"
+                  >open_in_new</span
+                >
+              </a>
+            </div>
+          </div>
+          <!-- Project Card 6 -->
+          <div
+            class="glass-card project-card group rounded-xl overflow-hidden glow-hover transition-opacity transition-transform duration-500 ease-out"
+          >
+            <div class="h-64 overflow-hidden relative">
+              <img
+                class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110 p-4"
+                data-alt="A top-down view of a high-end gaming setup featuring a custom mechanical keyboard and minimalist hardware."
+                src="images/react.svg"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-60"
+              ></div>
+            </div>
+            <div class="p-8 space-y-4">
+              <div class="flex gap-2">
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >React18</span
+                >
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >vite</span
+                >
+                <span
+                  class="bg-surface-container-highest px-3 py-1 rounded-full font-code-sm text-[10px] text-secondary hover:bg-secondary/10 transition-colors cursor-default"
+                  >tailwindcss</span
+                >
+              </div>
+              <h3
+                class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors"
+              >
+                React Designer
+              </h3>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                A Figma-like canvas editor built with React Konva for complex 2D
+                rendering, featuring high-performance builds and a modular
+                library architecture.
+              </p>
+              <a
+                class="inline-flex items-center gap-2 text-primary font-label-caps text-label-caps mt-4 hover:translate-x-1 transition-transform"
+                href="https://react-designer.vercel.app/"
+                target="_blank"
+              >
+                Details
+                <span class="material-symbols-outlined text-[18px]"
+                  >open_in_new</span
+                >
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Technical Expertise (Asymmetric Bento Grid) -->
+      <section
+        id="experience"
+        class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto reveal-on-scroll active"
+      >
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mb-16">
+          Technical_Stack
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+          <div
+            class="md:col-span-2 glass-card p-8 rounded-xl flex flex-col justify-between glow-hover"
+          >
+            <span class="material-symbols-outlined text-primary text-4xl mb-6"
+              >code_blocks</span
+            >
+            <div>
+              <h4
+                class="font-headline-md text-headline-md text-on-surface mb-2"
+              >
+                Enterprise Angular Architecture
+              </h4>
+              <p class="text-on-surface-variant">
+                Specializing in scalable <b>Angular 18</b> ecosystems with
+                expertise in SSR, performance tuning, and complex state
+                management. Also proficient in building interactive
+                <b>React</b> applications and custom 2D canvas engines.
+              </p>
+            </div>
+          </div>
+          <div
+            class="glass-card p-8 rounded-xl flex flex-col items-center justify-center text-center glow-hover"
+          >
+            <span class="text-secondary font-headline-xl text-headline-xl"
+              >2+</span
+            >
+            <p class="font-label-caps text-label-caps">Years of Dev</p>
+          </div>
+          <div
+            class="glass-card p-8 rounded-xl flex flex-col items-center justify-center text-center glow-hover"
+          >
+            <span class="text-primary font-headline-xl text-headline-xl"
+              >25+</span
+            >
+            <p class="font-label-caps text-label-caps">Systems Built</p>
+          </div>
+          <div class="glass-card p-8 rounded-xl md:col-span-1 glow-hover">
+            <h5 class="font-label-caps text-label-caps text-secondary mb-4">
+              Core Tech
+            </h5>
+            <ul class="space-y-2 font-code-sm text-code-sm">
+              <!-- 1 -->
+              <li class="flex items-center gap-2 group cursor-default">
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-primary group-hover:scale-150 transition-transform"
+                ></span>
+                <span class="group-hover:text-primary transition-colors"
+                  >Angular 18 & RxJS</span
+                >
+              </li>
+              <!-- 2 -->
+              <li class="flex items-center gap-2 group cursor-default">
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-primary group-hover:scale-150 transition-transform"
+                ></span>
+                <span class="group-hover:text-primary transition-colors"
+                  >TypeScript</span
+                >
+              </li>
+              <!-- 3 -->
+              <li class="flex items-center gap-2 group cursor-default">
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-primary group-hover:scale-150 transition-transform"
+                ></span>
+                <span class="group-hover:text-primary transition-colors"
+                  >Server-Side Rendering (SSR)</span
+                >
+              </li>
+              <!-- 4 -->
+              <li class="flex items-center gap-2 group cursor-default">
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-primary group-hover:scale-150 transition-transform"
+                ></span>
+                <span class="group-hover:text-primary transition-colors"
+                  >React & Konva (Canvas)</span
+                >
+              </li>
+              <!-- 5 -->
+              <li class="flex items-center gap-2 group cursor-default">
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-primary group-hover:scale-150 transition-transform"
+                ></span>
+                <span class="group-hover:text-primary transition-colors"
+                  >NgRx State Management</span
+                >
+              </li>
+              <!-- 6 -->
+              <li class="flex items-center gap-2 group cursor-default">
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-primary group-hover:scale-150 transition-transform"
+                ></span>
+                <span class="group-hover:text-primary transition-colors"
+                  >Web Performance & SEO</span
+                >
+              </li>
+              <!-- 7 -->
+              <li class="flex items-center gap-2 group cursor-default">
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-primary group-hover:scale-150 transition-transform"
+                ></span>
+                <span class="group-hover:text-primary transition-colors"
+                  >Sentry & Monitoring</span
+                >
+              </li>
+            </ul>
+          </div>
+          <div
+            class="md:col-span-3 glass-card p-8 rounded-xl reveal-on-scroll active"
+          >
+            <div class="flex items-center justify-between mb-6">
+              <h4 class="font-headline-md text-headline-md text-on-surface">
+                Recent_Activity
+              </h4>
+              <span
+                class="font-code-sm text-code-sm text-secondary animate-pulse"
+                >live_stream</span
+              >
+            </div>
+            <div
+              class="bg-surface-container-lowest rounded p-4 font-code-sm text-code-sm border border-white/5"
+            >
+              <div
+                class="flex gap-4 mb-2 hover:bg-white/5 transition-colors p-1 rounded"
+              >
+                <span class="text-outline">10:45 AM</span>
+                <span class="text-primary">PUSH</span>
+                <span class="text-on-surface"
+                  >feat: implement hardware-accelerated shaders</span
+                >
+              </div>
+              <div
+                class="flex gap-4 mb-2 hover:bg-white/5 transition-colors p-1 rounded"
+              >
+                <span class="text-outline">09:12 AM</span>
+                <span class="text-primary">MERGE</span>
+                <span class="text-on-surface"
+                  >fix: resolve memory leak in particle system</span
+                >
+              </div>
+              <div
+                class="flex gap-4 hover:bg-white/5 transition-colors p-1 rounded"
+              >
+                <span class="text-outline">08:00 AM</span>
+                <span class="text-primary">SYNC</span>
+                <span class="text-on-surface"
+                  >Initialized deployment to production cluster</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- CTA Section -->
+      <section
+        id="contact"
+        class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center reveal-on-scroll active"
+      >
+        <div
+          class="glass-card p-12 md:p-24 rounded-2xl relative overflow-hidden group"
+        >
+          <div
+            class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-secondary to-primary group-hover:h-2 transition-all"
+          ></div>
+          <h2
+            class="font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl text-on-surface mb-8"
+          >
+            Ready to evolve?
+          </h2>
+          <p
+            class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-12"
+          >
+            Let's discuss how we can build your next high-impact digital
+            product. Open for freelance contracts and innovative collaborations.
+          </p>
+          <div class="flex flex-col md:flex-row justify-center gap-6">
+            <button
+              id="initiate-contact"
+              class="shimmer-btn text-on-primary px-10 py-5 rounded-lg font-label-caps text-label-caps text-lg hover:drop-shadow-[0_0_25px_rgba(219,252,255,0.6)] transition-all active:scale-95"
+            >
+              Initiate Contact
+            </button>
+            <button
+              class="border border-on-surface-variant text-on-surface-variant px-10 py-5 rounded-lg font-label-caps text-label-caps text-lg hover:bg-white/5 transition-all active:scale-95"
+            >
+              Schedule a Call
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer
+      class="w-full py-12 border-t border-white/5 bg-surface-container-lowest"
+    >
+      <div
+        class="flex flex-col md:flex-row justify-between items-center gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto"
+      >
+        <div class="text-center md:text-left">
+          <h2 class="font-headline-md text-headline-md text-on-surface mb-2">
+            AHMED_DEV
+          </h2>
+          <p
+            class="font-body-md text-body-md text-on-surface-variant uppercase"
+          >
+            © 2026 Developed by Ahmed Shawky. Specialized in Angular & Scalable
+            Architectures.
+          </p>
+        </div>
+        <div class="flex gap-8">
+          <a
+            class="text-on-surface-variant hover:text-secondary hover:translate-y-[-2px] transition-all font-label-caps text-label-caps"
+            href="https://github.com/AhmedShawkyyyyy"
+            target="_blank"
+            >GitHub</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-secondary hover:translate-y-[-2px] transition-all font-label-caps text-label-caps"
+            href="https://www.linkedin.com/in/ahmed-shawkyy/"
+            target="_blank"
+            >LinkedIn</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-secondary hover:translate-y-[-2px] transition-all font-label-caps text-label-caps"
+            href="https://wa.me/+2001007758044"
+            target="_blank"
+            >WhatsApp</a
+          >
+          <!-- <a
+            class="text-on-surface-variant hover:text-secondary hover:translate-y-[-2px] transition-all font-label-caps text-label-caps"
+            href="#"
+            >Discord</a
+          > -->
+        </div>
+      </div>
+    </footer>
+
+    <div
+      id="mobile-menu-overlay"
+      class="fixed inset-0 z-[60] bg-background/95 backdrop-blur-xl translate-x-full transition-transform duration-500 md:hidden flex flex-col"
+    >
+      <div class="flex justify-between items-center h-20 px-margin-mobile">
+        <a
+          class="font-headline-md text-headline-md font-black text-primary tracking-tighter"
+          href="#"
+          >WEBDEV</a
+        >
+        <button
+          id="mobile-menu-close"
+          class="p-2 text-on-surface hover:text-primary transition-colors"
+        >
+          <span class="material-symbols-outlined text-3xl">close</span>
+        </button>
+      </div>
+      <nav class="flex flex-col items-center justify-center flex-grow gap-10">
+        <a class="text-primary text-2xl font-headline-md" href="#projects"
+          >Projects</a
+        >
+        <a
+          class="text-on-surface-variant text-2xl font-headline-md hover:text-primary transition-colors"
+          href="#experience"
+          >Experience</a
+        >
+        <a
+          class="text-on-surface-variant text-2xl font-headline-md hover:text-primary transition-colors"
+          href="#about"
+          >About</a
+        >
+        <a
+          class="text-on-surface-variant text-2xl font-headline-md hover:text-primary transition-colors"
+          href="#contact"
+          >Contact</a
+        >
+        <button
+          onclick="downloadResume()"
+          class="shimmer-btn text-on-primary px-10 py-3 rounded-full font-label-caps text-label-caps mt-4"
+        >
+          Resume
+        </button>
+      </nav>
+    </div>
+    <script src="js/script.js"></script>
+  </body>
+</html>
